@@ -17,16 +17,22 @@ package com.figure.gradle.semver.internal.command
 
 import org.eclipse.jgit.api.Git
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder
+import org.eclipse.jgit.util.FS
 import java.io.File
 
 object Open {
-    operator fun invoke(): Git = Git(
-        FileRepositoryBuilder()
-            .readEnvironment()
-            .findGitDir()
-            .build(),
-    )
+    operator fun invoke(): Git {
+        FS.FileStoreAttributes.setBackground(false)
+        return Git(
+            FileRepositoryBuilder()
+                .readEnvironment()
+                .findGitDir()
+                .build(),
+        )
+    }
 
-    operator fun invoke(rootDir: File): Git =
-        Git.open(rootDir)
+    operator fun invoke(rootDir: File): Git {
+        FS.FileStoreAttributes.setBackground(false)
+        return Git.open(rootDir)
+    }
 }
