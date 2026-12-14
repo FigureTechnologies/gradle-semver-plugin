@@ -24,6 +24,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.publish.plugin)
+    alias(libs.plugins.artifact.registry)
 
     alias(libs.plugins.detekt)
     alias(libs.plugins.spotless)
@@ -212,12 +213,8 @@ gradlePlugin {
 publishing {
     repositories {
         maven {
-            name = "FigureNexus"
-            url = uri("https://nexus.figure.com/repository/figure")
-            credentials {
-                username = providers.environmentVariable("NEXUS_USER").orNull
-                password = providers.environmentVariable("NEXUS_PASS").orNull
-            }
+            name = "FigureArtifactRegistry"
+            url = uri("artifactregistry://us-east1-maven.pkg.dev/figure-production/maven-internal")
         }
     }
 

@@ -19,12 +19,21 @@ env:
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Google Cloud Auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/572437093368/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: gha-shared-actions@figure-production.iam.gserviceaccount.com
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -73,7 +82,7 @@ jobs:
             echo "publishCommand=publishPlugins" >> $GITHUB_OUTPUT
             echo "githubReleaseCommand=githubRelease" >> $GITHUB_OUTPUT
           else
-            echo "publishCommand=publishAllPublicationsToFigureNexusRepository" >> $GITHUB_OUTPUT
+            echo "publishCommand=publishAllPublicationsToFigureArtifactRegistryRepository" >> $GITHUB_OUTPUT
             echo "githubReleaseCommand=" >> $GITHUB_OUTPUT
           fi
 
