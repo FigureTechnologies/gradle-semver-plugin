@@ -30,10 +30,13 @@ jobs:
           fetch-depth: 0
 
       - name: Google Cloud Auth
+        id: auth
         uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/572437093368/locations/global/workloadIdentityPools/github-actions/providers/github
           service_account: gha-shared-actions@figure-production.iam.gserviceaccount.com
+          token_format: access_token
+          create_credentials_file: false
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -93,6 +96,8 @@ jobs:
           echo "| tag | ${sem_version_tag} |" >> $GITHUB_STEP_SUMMARY
 
       - name: Gradle Publish
+        env:
+          GOOGLE_OAUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: >-
           ./gradlew ${{ steps.version-outputs.outputs.publishCommand }}
           -Psemver.overrideVersion=${{ steps.version-outputs.outputs.sem-version }}

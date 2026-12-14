@@ -24,7 +24,6 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.publish.plugin)
-    alias(libs.plugins.artifact.registry)
 
     alias(libs.plugins.detekt)
     alias(libs.plugins.spotless)
@@ -214,7 +213,11 @@ publishing {
     repositories {
         maven {
             name = "FigureArtifactRegistry"
-            url = uri("artifactregistry://us-east1-maven.pkg.dev/figure-production/maven-internal")
+            url = uri("https://us-east1-maven.pkg.dev/figure-production/maven-internal")
+            credentials {
+                username = "oauth2accesstoken"
+                password = providers.environmentVariable("GOOGLE_OAUTH_ACCESS_TOKEN").orNull
+            }
         }
     }
 

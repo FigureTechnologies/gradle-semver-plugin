@@ -6,7 +6,6 @@ jgit = "7.0.0.202409031743-r"
 kotest = "5.9.1"
 kotlin-semver = "2.0.0"
 
-artifact-registry = "2.2.5"
 best-practices = "0.10"
 binary-compatibility-validator = "0.16.3"
 dependency-analysis = "2.5.0"
@@ -29,7 +28,6 @@ testkit-support = { module = "com.autonomousapps:gradle-testkit-support", versio
 
 [plugins]
 
-artifact-registry = { id = "com.google.cloud.artifactregistry.gradle-plugin", version.ref = "artifact-registry" }
 best-practices = { id = "com.autonomousapps.plugin-best-practices-plugin", version.ref = "best-practices" }
 binary-compatibility-validator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "binary-compatibility-validator" }
 dependency-analysis = { id = "com.autonomousapps.dependency-analysis", version.ref = "dependency-analysis" }
